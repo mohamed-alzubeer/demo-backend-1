@@ -5,6 +5,7 @@ import com.pluralsight.demo.internship.repository.InternshipRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -38,6 +39,7 @@ public class InternshipService {
         if (autoPublish) {
             internship.setPublished(true);
         }
+        internship.setCreatedAt(LocalDateTime.now());
         return internshipRepository.save(internship);
     }
 
@@ -53,5 +55,12 @@ public class InternshipService {
 
     public void deleteInternship(Long id) {
         internshipRepository.deleteById(id);
+    }
+
+    public List<Internship> searchByCompany(String company) {
+        return internshipRepository.findAll().stream()
+                .filter(i -> i.getCompany().contains(company))
+                .filter(Internship::isPublished)
+                .collect(Collectors.toList());
     }
 }

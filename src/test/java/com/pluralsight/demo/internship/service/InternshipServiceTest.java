@@ -15,6 +15,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -90,5 +91,18 @@ class InternshipServiceTest {
 
         // ASSERT
         assertFalse(result.isPublished());  // Not auto-published
+    }
+
+    @Test
+    void createInternship_shouldSetCreatedAtBeforeSaving() {
+        ReflectionTestUtils.setField(internshipService, "autoPublish", false);
+        Internship inputInternship = new Internship("Title", "Company", "Desc", "Location");
+
+        when(internshipRepository.save(any(Internship.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Internship result = internshipService.createInternship(inputInternship);
+
+        assertNotNull(result.getCreatedAt());
+        verify(internshipRepository).save(argThat(internship -> internship.getCreatedAt() != null));
     }
 }

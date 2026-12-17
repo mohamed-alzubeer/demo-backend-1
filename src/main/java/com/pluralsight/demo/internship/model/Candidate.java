@@ -58,4 +58,9 @@ public class Candidate {
     public void setFieldOfStudy(String fieldOfStudy) {
         this.fieldOfStudy = fieldOfStudy;
     }
+
+    public boolean isPublished() {
+        // Assuming a candidate is published if they have a name and email
+        return name != null && email != null;
+    }
 }

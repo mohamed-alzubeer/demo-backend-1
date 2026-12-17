@@ -24,7 +24,17 @@ public class InternshipController {
         return ResponseEntity.ok(internships);
     }
 
-    @GetMapping("/{id}")
+    //add searchByCompany method
+    @GetMapping("/search/company/{company}")
+    public ResponseEntity<List<Internship>> searchByCompany
+    (
+            @PathVariable String company
+    ) {
+        List<Internship> results =
+                internshipService.searchByCompany(company);
+        return ResponseEntity.ok(results);
+    }
+
     public ResponseEntity<Internship> getInternshipById(@PathVariable Long id) {
         // Intentional flaw: no try-catch, lets RuntimeException bubble up
         Internship internship = internshipService.getInternshipById(id);

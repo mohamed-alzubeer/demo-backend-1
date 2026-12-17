@@ -49,6 +49,12 @@ public class CandidateController {
         }
     }
 
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<List<Candidate>> searchByName(@PathVariable String name) {
+        List<Candidate> candidates = candidateService.searchByName(name);
+        return ResponseEntity.ok(candidates);
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<Candidate> updateCandidate(
             @PathVariable Long id,
